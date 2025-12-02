@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enrolment-form
+  namespace: agd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: enrolment-form
+  template:
+    metadata:
+      labels:
+        app: enrolment-form
+    spec:
+      containers:
+      - name: enrolment-form
+        image: ghcr.io/skhtor/agd-enrolment-form:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enrolment-form
+  namespace: agd
+spec:
+  selector:
+    app: enrolment-form
+  ports:
+  - port: 80
+    targetPort: 80
